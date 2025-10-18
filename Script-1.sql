@@ -1,0 +1,46 @@
+CREATE TABLE IF NOT EXISTS MusicalGenres (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(40) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Performers (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(40) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Albums (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(40) NOT NULL,
+	year SMALLINT NOT null CHECK (year < 2100 and year < 0)
+);
+
+CREATE TABLE IF NOT EXISTS Tracks (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(40) NOT NULL,
+	duration INTEGER NOT null CHECK (duration < 3600),
+	album_id INTEGER NOT NULL REFERENCES Albums(id)
+);
+
+CREATE TABLE IF NOT EXISTS PerformersGenres (
+	id SERIAL PRIMARY KEY,
+	performer_id INTEGER NOT NULL REFERENCES Performers(id),
+	genre_id INTEGER NOT NULL REFERENCES MusicalGenres(id)
+);
+
+CREATE TABLE IF NOT EXISTS PerformersAlbums (
+	id SERIAL PRIMARY KEY,
+	performer_id INTEGER NOT NULL REFERENCES Performers(id),
+	album_id INTEGER NOT NULL REFERENCES Albums(id)
+);
+
+CREATE TABLE IF NOT EXISTS Collection (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(40) NOT NULL,
+	year SMALLINT  NOT null CHECK (year < 2100 and year < 0)
+);
+
+CREATE TABLE IF NOT EXISTS CollectionTracks (
+	id SERIAL PRIMARY KEY,
+	track_id INTEGER NOT NULL REFERENCES Tracks(id),
+	collection_id INTEGER NOT NULL REFERENCES Collection(id)
+);
